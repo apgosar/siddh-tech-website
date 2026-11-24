@@ -23,7 +23,7 @@ const FACTS: [string, string][] = [
   ["Where it runs", "On your own server or private cloud. PAN and Aadhaar are stored encrypted. After handover we keep no access."],
   ["Pilot results", `Demand out the same day (was 7 to 10 days). Paid in 5 to 10 days (was 15 to 20). 1 hour of back-office work per milestone (was 40). 80 to 85% of demands paid by the due date (was 50%). ${PILOT_CAVEAT}`],
   ["How to start", "A one-project pilot: we set it up, you run a milestone, you compare, you decide."],
-  ["Made by", `${SITE.legalName}, India.`],
+  ["Made by", `${SITE.legalName}, a sole proprietorship in India.`],
   ["Contact", CONTACT.email],
   ["Last reviewed", DATED],
 ];

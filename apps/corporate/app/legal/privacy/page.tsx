@@ -19,8 +19,8 @@ const SECTIONS: { h: string; body: React.ReactNode }[] = [
     body: (
       <>
         <p>
-          {SITE.legalName} (&ldquo;we&rdquo;, &ldquo;us&rdquo;) is a company in India that builds Neev CMS and
-          SwasthyaConnect. This policy explains how we handle personal data when you visit {SITE.domain}, including
+          {SITE.legalName} (&ldquo;we&rdquo;, &ldquo;us&rdquo;) is a sole proprietorship in India, registered as an MSME,
+          that builds Neev CMS and SwasthyaConnect. This policy explains how we handle personal data when you visit {SITE.domain}, including
           its Neev CMS pages (siddhtech.ai/neev) and SwasthyaConnect pages (siddhtech.ai/swasthyaconnect), or contact us
           through them.
         </p>

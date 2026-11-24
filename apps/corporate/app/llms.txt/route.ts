@@ -7,7 +7,7 @@ export const dynamic = "force-static";
 
 const BODY = `# ${SITE.name}
 
-> ${SITE.name} builds AI-native, B2B software for operations-heavy industries in India. Two products: Neev CMS, a construction management system for real estate developers, and SwasthyaConnect, practice management for clinics.
+> ${SITE.tagline} ${SITE.name} provides AI-powered solutions that automate routine work, and builds AI-native, B2B software for operations-heavy industries in India. Two products: Neev CMS, a construction management system for real estate developers, and SwasthyaConnect, practice management for clinics.
 
 ## Neev CMS
 
@@ -32,6 +32,7 @@ Neev CMS is a construction management system for real estate developers. It take
 
 - [SwasthyaConnect home](${SITE.url}/swasthyaconnect): online booking, WhatsApp reminders and a digital clinic card
 - [Features](${SITE.url}/swasthyaconnect/features)
+- [Pricing](${SITE.url}/swasthyaconnect/pricing): from ₹700 a month, or ₹8,000 billed annually
 
 ## Company
 

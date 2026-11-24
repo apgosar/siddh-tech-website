@@ -11,6 +11,19 @@
       "port": 3002
     },
     {
+      "name": "corporate",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "run",
+        "dev",
+        "--workspace=@siddh/corporate",
+        "--",
+        "-p",
+        "3010"
+      ],
+      "port": 3010
+    },
+    {
       "name": "neev",
       "runtimeExecutable": "npm",
       "runtimeArgs": [

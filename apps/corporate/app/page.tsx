@@ -25,12 +25,12 @@ export default function HomePage() {
         <Container className="flex flex-col gap-6">
           <Badge tone="accent">B2B AI-SaaS · India</Badge>
           <h1 className="max-w-3xl text-balance font-display text-4xl font-bold leading-[1.1] tracking-tight text-ink sm:text-5xl">
-            Software for the parts of your operation that still run on spreadsheets and phone calls
+            {SITE.tagline}
           </h1>
           <p className="max-w-2xl text-lg text-ink-2">
-            {SITE.name} builds AI-native software for operations-heavy industries in India. We started with real estate
-            construction and with clinic practice management: two industries where the daily work is still stitched
-            together by hand.
+            {SITE.name} provides AI-powered solutions to automate the routine and accomplish the extraordinary. We build
+            AI-native software for the parts of an operation that still run on spreadsheets and phone calls, starting
+            with real estate construction and clinic practice management in India.
           </p>
           <div className="flex flex-wrap gap-3">
             <Button href={getProductHref(neev)}>See Neev CMS</Button>

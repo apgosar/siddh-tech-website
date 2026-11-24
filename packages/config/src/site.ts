@@ -1,6 +1,8 @@
 export const SITE = {
   name: "Siddh Tech Solutions",
-  legalName: "Siddh Tech Solutions Private Limited",
+  // A sole proprietorship registered as an MSME (Udyam), not a company: do not add "Private Limited".
+  legalName: "Siddh Tech Solutions",
+  tagline: "Automate the routine. Accomplish the extraordinary.",
   domain: "siddhtech.ai",
   url: "https://siddhtech.ai",
   // Founders share both live products; there is no separate cross-product

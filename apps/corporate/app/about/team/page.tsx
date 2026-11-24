@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   description: `The people behind ${SITE.name}: Ankur Gosar, an electronics engineer with 12+ years at Intel India, and Vinit Sangoi, a civil engineer and IBBI-registered valuer.`,
 };
 
-// From the Neev sales deck (slide 18). Photos and Vinit's profile link are not supplied yet; initials stand in.
+// From the Neev sales deck (slide 18). Vinit is an advisor. Photos are not supplied yet; initials stand in.
 const TEAM = [
   {
     id: "ankur-gosar",
@@ -22,9 +22,9 @@ const TEAM = [
     id: "vinit-sangoi",
     initials: "VS",
     name: "Vinit Sangoi",
-    role: "Co-founder and CEO, VDS Advisory",
+    role: "Advisor. Co-founder and CEO, VDS Advisory",
     bio: "Civil engineer with a postgraduate degree in Advanced Construction Management (NICMAR) and an IBBI-registered valuer. Previously handled mortgage valuation and construction funding at ICICI Bank and L&T Finance.",
-    link: undefined,
+    link: "https://www.linkedin.com/in/vinit-sangoi-3079321b/",
   },
 ];
 

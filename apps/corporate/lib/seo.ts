@@ -15,6 +15,7 @@ export const organizationNode = {
   url: SITE.url,
   logo: `${SITE.url}/icon.svg`,
   description: SITE.description,
+  slogan: SITE.tagline,
   email: "ankur@siddhtech.ai",
   sameAs: ["https://www.linkedin.com/in/ankurgosar"],
   founder: { "@id": `${SITE.url}/about/team#ankur-gosar` },

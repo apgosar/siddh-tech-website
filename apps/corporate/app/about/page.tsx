@@ -39,7 +39,7 @@ export default function AboutPage() {
           </li>
         </ul>
         <p>
-          {SITE.name} is made by {SITE.legalName}, in India, and founded by Ankur Gosar.
+          {SITE.name} is a sole proprietorship in India, registered as an MSME, founded by Ankur Gosar.
         </p>
       </div>
       <div className="flex flex-wrap gap-3">

@@ -367,7 +367,7 @@ export const PILOT_STEPS = [
   { n: 4, name: "You decide", body: "Keep it, extend it, or walk away with your data." },
 ];
 
-// Slide 18. Photos and Vinit's LinkedIn are not supplied yet; initials stand in.
+// Slide 18. Vinit is an advisor to Siddh Tech Solutions. Photos are not supplied yet; initials stand in.
 export const FOUNDERS = [
   {
     initials: "AG",
@@ -379,8 +379,8 @@ export const FOUNDERS = [
   {
     initials: "VS",
     name: "Vinit Sangoi",
-    role: "Co-founder and CEO, VDS Advisory",
+    role: "Advisor. Co-founder and CEO, VDS Advisory",
     bio: "Civil engineer with a postgraduate degree in Advanced Construction Management (NICMAR) and an IBBI-registered valuer. Previously handled mortgage valuation and construction funding at ICICI Bank and L&T Finance.",
-    sameAs: [] as string[],
+    sameAs: ["https://www.linkedin.com/in/vinit-sangoi-3079321b/"],
   },
 ];
