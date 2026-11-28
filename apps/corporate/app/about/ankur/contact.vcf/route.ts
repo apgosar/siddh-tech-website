@@ -1,7 +1,7 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { SITE } from "@siddh/config";
-import { CARD } from "../../../lib/card";
+import { CARD } from "../../../../lib/card";
 
 // Built once at build time, photo included.
 export const dynamic = "force-static";

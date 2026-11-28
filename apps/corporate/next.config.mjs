@@ -23,6 +23,14 @@ const nextConfig = {
   // leave workspace packages (@siddh/ui etc.) out of the traced build.
   outputFileTracingRoot: path.join(__dirname, "../../"),
   transpilePackages: ["@siddh/ui", "@siddh/tokens", "@siddh/config", "@siddh/mail"],
+  async redirects() {
+    // The address printed in the visiting card's QR code. Temporary (307) on
+    // purpose, so browsers do not cache it and the page can move again.
+    return [
+      { source: "/ankur", destination: "/about/ankur", permanent: false },
+      { source: "/ankur/contact.vcf", destination: "/about/ankur/contact.vcf", permanent: false },
+    ];
+  },
   async rewrites() {
     return [
       { source: "/neev", destination: `${NEEV_ORIGIN}/neev` },

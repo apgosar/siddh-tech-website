@@ -33,9 +33,10 @@ async function submitContact(formData: FormData) {
 export default async function ContactPage({
   searchParams,
 }: {
-  searchParams: Promise<{ sent?: string }>;
+  searchParams: Promise<{ sent?: string; topic?: string }>;
 }) {
-  const sent = (await searchParams).sent === "1";
+  const { sent: sentParam, topic } = await searchParams;
+  const sent = sentParam === "1";
 
   return (
     <Container className="flex flex-col gap-10 py-16 sm:py-20">
@@ -83,6 +84,7 @@ export default async function ContactPage({
             <select
               id="product"
               name="product"
+              defaultValue={topic === "general" ? "general" : undefined}
               className="rounded border border-rule bg-surface px-3 py-2.5 text-ink outline-none focus-visible:border-accent"
             >
               {PRODUCTS.map((product) => (
