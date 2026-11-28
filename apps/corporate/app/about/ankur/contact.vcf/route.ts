@@ -37,7 +37,9 @@ export async function GET() {
   return new Response(lines.map(fold).join("\r\n") + "\r\n", {
     headers: {
       "Content-Type": "text/vcard; charset=utf-8",
-      "Content-Disposition": 'inline; filename="ankur-gosar.vcf"',
+      // No filename on purpose: naming the file nudges iPhone browsers to save it
+      // as a download instead of opening the contact with its save options.
+      "Content-Disposition": "inline",
       "Cache-Control": "public, max-age=3600",
       "X-Robots-Tag": "noindex",
     },

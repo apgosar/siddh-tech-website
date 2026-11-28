@@ -38,9 +38,11 @@ const HEADING = "font-display text-xl font-semibold text-ink";
 
 export default function ContactCardPage() {
   return (
-    <Container className="flex justify-center py-8 sm:py-16">
-      <div className="flex w-full max-w-md flex-col gap-10">
-        <div className="flex flex-col items-center gap-6 text-center">
+    <Container className="flex justify-center py-5 sm:py-16">
+      <div className="relative flex w-full max-w-md flex-col gap-10">
+        <ShareButton url={`${SITE.url}${CARD.path}`} title={`${CARD.name}, ${CARD.org}`} />
+
+        <div className="flex flex-col items-center gap-5 text-center">
           <div className="flex flex-col items-center gap-3">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
@@ -48,7 +50,7 @@ export default function ContactCardPage() {
               width={600}
               height={600}
               alt={`${CARD.name}, ${CARD.title} of ${CARD.org}`}
-              className="h-36 w-36 rounded-full border border-rule object-cover"
+              className="h-28 w-28 rounded-full sm:h-36 sm:w-36 border border-rule object-cover"
             />
             <div className="flex flex-col gap-1">
               <h1 className="font-display text-3xl font-bold tracking-tight text-ink">{CARD.name}</h1>
@@ -65,14 +67,16 @@ export default function ContactCardPage() {
               <Icon d={ICONS.save} />
               Add to contacts
             </Button>
-            <Button href={`tel:${CARD.phone}`} variant="secondary" className={ACTION}>
-              <Icon d={ICONS.call} />
-              Call
-            </Button>
-            <Button href={CARD.whatsapp} rel="noopener" variant="secondary" className={ACTION}>
-              <Icon d={ICONS.whatsapp} />
-              WhatsApp
-            </Button>
+            <div className="grid grid-cols-2 gap-3">
+              <Button href={`tel:${CARD.phone}`} variant="secondary" className={ACTION}>
+                <Icon d={ICONS.call} />
+                Call
+              </Button>
+              <Button href={CARD.whatsapp} rel="noopener" variant="secondary" className={ACTION}>
+                <Icon d={ICONS.whatsapp} />
+                WhatsApp
+              </Button>
+            </div>
             <Button href={CARD.linkedin} rel="noopener" variant="secondary" className={ACTION}>
               <Icon d={ICONS.linkedin} />
               LinkedIn
@@ -83,7 +87,6 @@ export default function ContactCardPage() {
                 Book a meeting
               </Button>
             ) : null}
-            <ShareButton url={`${SITE.url}${CARD.path}`} title={`${CARD.name}, ${CARD.org}`} />
           </div>
         </div>
 
