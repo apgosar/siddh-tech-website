@@ -92,7 +92,7 @@ export const ROLES: Role[] = [
     },
     benefits: [
       "Code in production used by paying customers, not a practice project",
-      "Direct mentoring from an engineer with 12+ years at Intel in design automation",
+      "Work directly with the founder and get mentoring from him, an engineer with 12+ years at Intel in design automation",
       "Code reviews on every change, so you learn how production software is written",
       "Exposure to the whole product: design, backend, deployment, support and customer feedback",
       "A monthly stipend of ₹8,000 to ₹10,000, based on skills and experience",
