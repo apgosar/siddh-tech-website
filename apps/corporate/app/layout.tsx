@@ -73,6 +73,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               links: [
                 { label: "About", href: "/about" },
                 { label: "Team", href: "/about/team" },
+                { label: "Careers", href: "/careers" },
                 { label: "Contact", href: "/contact" },
               ],
             },

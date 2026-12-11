@@ -31,6 +31,7 @@ export interface NotificationMessage {
   subject: string;
   text: string;
   replyTo?: string;
+  attachments?: { filename: string; content: Buffer }[];
 }
 
 export async function sendNotification(message: NotificationMessage) {
@@ -42,5 +43,6 @@ export async function sendNotification(message: NotificationMessage) {
     replyTo: message.replyTo,
     subject: message.subject,
     text: message.text,
+    attachments: message.attachments,
   });
 }

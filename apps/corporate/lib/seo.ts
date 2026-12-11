@@ -2,7 +2,7 @@ import { SITE } from "@siddh/config";
 
 /** Escapes "<" so a "</script>" inside content can never end the JSON-LD block early. */
 export function jsonLdString(data: unknown): string {
-  return JSON.stringify(data).replace(/</g, "\u003c");
+  return JSON.stringify(data).replace(/</g, "\\u003c");
 }
 
 export const ORG_ID = `${SITE.url}/#organization`;

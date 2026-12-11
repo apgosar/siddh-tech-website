@@ -1,7 +1,8 @@
 import type { MetadataRoute } from "next";
 import { SITE } from "@siddh/config";
+import { ROLES } from "../lib/roles";
 
-// Only pages that are finished. Placeholder pages (careers, insights, partners
+// Only pages that are finished. Placeholder pages (insights, partners
 // and the legal drafts) are noindex and stay out until they are written; add them
 // here and drop their `robots` metadata at the same time. Product sites list
 // their own pages in /neev/sitemap.xml and /swasthyaconnect/sitemap.xml, which
@@ -16,6 +17,8 @@ const PATHS: { path: string; priority: number }[] = [
   { path: "/about/team", priority: 0.6 },
   { path: "/trust", priority: 0.6 },
   { path: "/contact", priority: 0.6 },
+  { path: "/careers", priority: 0.5 },
+  ...ROLES.map((role) => ({ path: `/careers/${role.slug}`, priority: 0.5 })),
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {

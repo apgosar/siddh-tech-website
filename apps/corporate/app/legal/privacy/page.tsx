@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 };
 
 const EMAIL = "ankur@siddhtech.ai";
-const UPDATED = "6 November 2026";
+const UPDATED = "11 December 2026";
 
 const SECTIONS: { h: string; body: React.ReactNode }[] = [
   {
@@ -44,6 +44,7 @@ const SECTIONS: { h: string; body: React.ReactNode }[] = [
           <li>Contact form (siddhtech.ai/contact): your name, email address, the product you are interested in, and your message.</li>
           <li>Neev CMS walkthrough form: your name, email address, company, and your message.</li>
           <li>SwasthyaConnect demo form: your name, email address, clinic, and your message.</li>
+          <li>Job application form (siddhtech.ai/careers): your name, email address, phone number, resume, LinkedIn and GitHub profiles, a portfolio link if you give one, and what you write about a project.</li>
           <li>If you email us, or message us on WhatsApp through the link on our pages, we receive what you send and your email address or WhatsApp number.</li>
         </ul>
         <p>
@@ -67,6 +68,7 @@ const SECTIONS: { h: string; body: React.ReactNode }[] = [
         <ul className="list-disc pl-5">
           <li>reply to you and arrange a walkthrough, demo or pilot;</li>
           <li>follow up on your enquiry;</li>
+          <li>if you apply for a role, assess your application and contact you about it;</li>
           <li>keep the site secure and working, and investigate misuse; and</li>
           <li>meet legal obligations.</li>
         </ul>
@@ -86,7 +88,7 @@ const SECTIONS: { h: string; body: React.ReactNode }[] = [
           Only service providers that help us run the site and receive your messages, and only for that purpose:
         </p>
         <ul className="list-disc pl-5">
-          <li>Google Cloud, which hosts this website. Servers are in Mumbai (asia-south1) and Singapore (asia-southeast1).</li>
+          <li>Google Cloud, which hosts this website and stores job applications. Servers are in Mumbai (asia-south1) and Singapore (asia-southeast1).</li>
           <li>Google&rsquo;s Gmail, which delivers form messages to us and holds our email.</li>
           <li>WhatsApp, if you choose to message us there. WhatsApp&rsquo;s own privacy policy applies to that conversation.</li>
         </ul>
@@ -104,7 +106,7 @@ const SECTIONS: { h: string; body: React.ReactNode }[] = [
         We keep an enquiry while we are in conversation with you and for up to two years after our last contact, so we
         can follow up and answer questions. If you become a customer, what you tell us then is covered by our agreement
         with you. Server logs are kept by our hosting provider for a short period. We delete or anonymise your details
-        sooner if you ask.
+        sooner if you ask. Resumes and application forms in our file storage are deleted automatically after one year.
       </p>
     ),
   },
@@ -112,8 +114,8 @@ const SECTIONS: { h: string; body: React.ReactNode }[] = [
     h: "How we protect it",
     body: (
       <p>
-        The site is served over HTTPS. Form messages are emailed from our servers to our team, and access is limited to the
-        people who need it to reply. No method of transmission or storage is perfectly
+        The site is served over HTTPS. Form messages are emailed from our servers to our team, resumes are kept in private
+        file storage, and access is limited to the people who need it to reply. No method of transmission or storage is perfectly
         secure, but we take reasonable steps to protect what you send us. If a breach affects your personal data, we will
         tell you and the authorities as the law requires.
       </p>

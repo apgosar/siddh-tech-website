@@ -68,6 +68,11 @@ $GmailUser = "buildsight.ai@gmail.com"
 $ContactNotifyTo = "ankur.gosar@gmail.com"
 $GmailSecret = "gmail-app-password"
 
+# Job applications from /careers: resumes go to this private bucket (in India,
+# deleted after a year) and each one is emailed to $ApplicationsNotifyTo.
+$ResumeBucket = "$Project-applications"
+$ApplicationsNotifyTo = "ankur@siddhtech.ai"
+
 function Invoke-Gcloud {
     param([string[]]$Arguments)
     Write-Host ">> gcloud $($Arguments -join ' ')" -ForegroundColor DarkGray
@@ -134,8 +139,11 @@ function Deploy-Service {
 # Every product gets its own contact form (see apps/*/lib/mail.ts) — all of
 # them send through the same Gmail relay, distinguished only by display name.
 function Get-MailArgs {
+    param([string]$ExtraEnv = "")
+    $envVars = "GMAIL_USER=$GmailUser,CONTACT_NOTIFY_TO=$ContactNotifyTo"
+    if ($ExtraEnv) { $envVars = "$envVars,$ExtraEnv" }
     return @(
-        "--set-env-vars", "GMAIL_USER=$GmailUser,CONTACT_NOTIFY_TO=$ContactNotifyTo",
+        "--set-env-vars", $envVars,
         "--set-secrets", "GMAIL_APP_PASSWORD=$GmailSecret`:latest"
     )
 }
@@ -161,7 +169,8 @@ function Deploy-Corporate {
         _NEEV_ORIGIN            = $neevUrl
         _SWASTHYACONNECT_ORIGIN = $swasthyaUrl
     }
-    Deploy-Service -ServiceName "siddh-corporate" -Image $image -Region $CorporateRegion -ExtraArgs (Get-MailArgs)
+    $careersEnv = "RESUME_BUCKET=$ResumeBucket,APPLICATIONS_NOTIFY_TO=$ApplicationsNotifyTo"
+    Deploy-Service -ServiceName "siddh-corporate" -Image $image -Region $CorporateRegion -ExtraArgs (Get-MailArgs -ExtraEnv $careersEnv)
 }
 
 # Idempotent — safe to run on every invocation. Never creates or touches the
@@ -201,6 +210,29 @@ function Initialize-Infra {
         "--project=$Project",
         "--member=serviceAccount:$computeSa",
         "--role=roles/secretmanager.secretAccessor"
+    ) | Out-Null
+
+    $bucketExists = & gcloud storage buckets describe "gs://$ResumeBucket" --project=$Project --format="value(name)" 2>$null
+    if ([string]::IsNullOrWhiteSpace($bucketExists)) {
+        Invoke-Gcloud @(
+            "storage", "buckets", "create", "gs://$ResumeBucket",
+            "--project=$Project",
+            "--location=asia-south1",
+            "--uniform-bucket-level-access",
+            "--public-access-prevention"
+        )
+    }
+
+    $lifecycle = Join-Path ([System.IO.Path]::GetTempPath()) "siddh-resume-lifecycle.json"
+    '{"rule":[{"action":{"type":"Delete"},"condition":{"age":365}}]}' | Set-Content -Path $lifecycle -Encoding ascii
+    Invoke-Gcloud @("storage", "buckets", "update", "gs://$ResumeBucket", "--project=$Project", "--lifecycle-file=$lifecycle")
+
+    # Lets the website's service account add applications to the bucket.
+    Invoke-Gcloud @(
+        "storage", "buckets", "add-iam-policy-binding", "gs://$ResumeBucket",
+        "--project=$Project",
+        "--member=serviceAccount:$computeSa",
+        "--role=roles/storage.objectCreator"
     ) | Out-Null
 }
 
