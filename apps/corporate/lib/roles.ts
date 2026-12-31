@@ -1,13 +1,16 @@
 /**
- * Open roles. The careers list, each job page, its structured data, the sitemap
+ * Roles. The careers list, each job page, its structured data, the sitemap
  * and the application form all read from here: add a role to ROLES and it
- * appears everywhere; remove it and applications for it are refused.
+ * appears everywhere. Set `filled` to keep the job description up while
+ * refusing applications; remove the role to take it down altogether.
  *
  * Safe to import from client components (no server-only code here).
  */
 export interface Role {
   slug: string;
   title: string;
+  /** The position is taken: shown, but closed to applications. */
+  filled?: boolean;
   /** ISO date the role was posted. */
   posted: string;
   employmentType: "INTERN" | "FULL_TIME" | "PART_TIME" | "CONTRACTOR";
@@ -30,13 +33,14 @@ export const ROLES: Role[] = [
     slug: "full-stack-developer-intern",
     title: "Full Stack Developer Intern",
     posted: "2026-12-11",
+    filled: true,
     employmentType: "INTERN",
     location: { display: "Dahisar, Mumbai", locality: "Dahisar, Mumbai", region: "Maharashtra", country: "IN" },
     workMode: "Hybrid, at least 3 days a week in the office",
     pay: { display: "₹8,000 to ₹10,000 per month", min: 8000, max: 10000, unit: "MONTH" },
     duration: "6 months, with scope for a full-time offer",
     summary:
-      "SiddhTech.ai is hiring a Full Stack Developer Intern to build features that live paying customers use every day. You will work on real problem statements, ship code to production, and learn how a small product team runs end to end.",
+      "A Full Stack Developer Intern at SiddhTech.ai builds features that live paying customers use every day, works on real problem statements, ships code to production and learns how a small product team runs end to end.",
     about: {
       intro:
         "SiddhTech.ai builds AI-native software for operations-heavy industries in India, starting with real estate construction and clinics. Our products are small enough that your work is visible from day one, and real enough that customers notice when it ships.",
@@ -122,6 +126,8 @@ export const ROLES: Role[] = [
 export function findRole(slug: string): Role | undefined {
   return ROLES.find((role) => role.slug === slug);
 }
+
+export const FILLED_MESSAGE = "This position is filled. Come back later to this page to check for more positions.";
 
 export const MAX_RESUME_MB = 5;
 export const MAX_RESUME_BYTES = MAX_RESUME_MB * 1024 * 1024;

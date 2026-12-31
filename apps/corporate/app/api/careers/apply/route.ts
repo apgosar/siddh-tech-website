@@ -1,5 +1,5 @@
 import { parseApplication, submitApplication } from "../../../../lib/applications";
-import { MAX_RESUME_BYTES, findRole } from "../../../../lib/roles";
+import { FILLED_MESSAGE, MAX_RESUME_BYTES, findRole } from "../../../../lib/roles";
 
 // A light brake on scripted abuse, per server instance. Generous, because a
 // whole college can share one address.
@@ -35,6 +35,7 @@ export async function POST(request: Request) {
 
   const role = findRole(String(form.get("role") ?? ""));
   if (!role) return fail(404, "This role is no longer open.");
+  if (role.filled) return fail(410, FILLED_MESSAGE);
 
   const parsed = await parseApplication(form);
   if ("errors" in parsed) return fail(422, "Please fix the highlighted fields.", parsed.errors);

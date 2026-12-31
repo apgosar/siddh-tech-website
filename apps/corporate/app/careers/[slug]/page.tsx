@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { Container, SectionHeading, Button } from "@siddh/ui";
+import { Container, SectionHeading, Button, Callout } from "@siddh/ui";
 import { SITE } from "@siddh/config";
 import { ORG_ID, graph, jsonLdString } from "../../../lib/seo";
-import { ROLES, findRole, type Role } from "../../../lib/roles";
+import { FILLED_MESSAGE, ROLES, findRole, type Role } from "../../../lib/roles";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -18,7 +18,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!role) return {};
   return {
     title: `${role.title}, ${role.location.display}`,
-    description: `${role.title} at ${SITE.name} in ${role.location.display}. ${role.pay.display}, ${role.duration}.`,
+    description: `${role.filled ? "Position filled. " : ""}${role.title} at ${SITE.name} in ${role.location.display}. ${role.pay.display}, ${role.duration}.`,
   };
 }
 
@@ -80,7 +80,10 @@ export default async function RolePage({ params }: Props) {
 
   return (
     <Container className="flex flex-col gap-10 py-16 sm:py-20">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(graph(jobPosting(role))) }} />
+      {/* A filled role must not be advertised to job search engines. */}
+      {!role.filled && (
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(graph(jobPosting(role))) }} />
+      )}
 
       <div className="flex flex-col gap-6">
         <a href="/careers" className="w-fit font-mono text-sm text-accent hover:underline">
@@ -100,9 +103,13 @@ export default async function RolePage({ params }: Props) {
             </div>
           ))}
         </dl>
-        <Button href={applyHref} className="w-fit">
-          Apply for this role
-        </Button>
+        {role.filled ? (
+          <Callout eyebrow="Position filled">{FILLED_MESSAGE}</Callout>
+        ) : (
+          <Button href={applyHref} className="w-fit">
+            Apply for this role
+          </Button>
+        )}
       </div>
 
       <div className="flex max-w-measure flex-col gap-10 leading-relaxed text-ink-2">
@@ -152,22 +159,24 @@ export default async function RolePage({ params }: Props) {
           </div>
         </Section>
 
-        <Section title="How to apply">
-          <p>
-            Apply online with your resume, your LinkedIn and GitHub profiles, a live project or portfolio if you have one,
-            and two or three lines on a problem you solved.
-          </p>
-          <h3 className="font-display font-semibold text-ink">Our process</h3>
-          <ol className="flex list-decimal flex-col gap-1.5 pl-5">
-            {role.process.map((step) => (
-              <li key={step}>{step}</li>
-            ))}
-          </ol>
-          <p>{role.closing}</p>
-          <Button href={applyHref} className="mt-2 w-fit">
-            Apply for this role
-          </Button>
-        </Section>
+        {!role.filled && (
+          <Section title="How to apply">
+            <p>
+              Apply online with your resume, your LinkedIn and GitHub profiles, a live project or portfolio if you have one,
+              and two or three lines on a problem you solved.
+            </p>
+            <h3 className="font-display font-semibold text-ink">Our process</h3>
+            <ol className="flex list-decimal flex-col gap-1.5 pl-5">
+              {role.process.map((step) => (
+                <li key={step}>{step}</li>
+              ))}
+            </ol>
+            <p>{role.closing}</p>
+            <Button href={applyHref} className="mt-2 w-fit">
+              Apply for this role
+            </Button>
+          </Section>
+        )}
       </div>
     </Container>
   );

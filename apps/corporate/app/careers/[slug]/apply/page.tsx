@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { Container, SectionHeading } from "@siddh/ui";
 import { ROLES, findRole } from "../../../../lib/roles";
 import { ApplyForm } from "./ApplyForm";
@@ -21,6 +21,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function ApplyPage({ params }: Props) {
   const role = findRole((await params).slug);
   if (!role) notFound();
+  // Old links to the form land on the job page, which says the position is filled.
+  if (role.filled) redirect(`/careers/${role.slug}`);
 
   return (
     <Container className="flex flex-col gap-8 py-16 sm:py-20">

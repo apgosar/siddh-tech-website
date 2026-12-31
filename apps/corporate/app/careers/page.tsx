@@ -4,7 +4,7 @@ import { ROLES } from "../../lib/roles";
 
 export const metadata: Metadata = {
   title: "Careers",
-  description: "Open roles at Siddh Tech Solutions in Mumbai. Build software that live customers use every day.",
+  description: "Careers at Siddh Tech Solutions in Mumbai. Build software that live customers use every day.",
 };
 
 export default function CareersPage() {
@@ -16,6 +16,9 @@ export default function CareersPage() {
         title="Work on software that runs real operations"
         lede="We're a small team building two live products with real customers. If that's interesting, come and build with us."
       />
+      {ROLES.length > 0 && ROLES.every((role) => role.filled) && (
+        <Callout eyebrow="No open positions right now">Come back later to this page to check for more positions.</Callout>
+      )}
       {ROLES.length === 0 ? (
         <Callout eyebrow="No open roles right now">
           Nothing posted at the moment. <a href="/contact" className="underline">Write to us</a> if you&rsquo;d like to talk anyway.
@@ -31,7 +34,9 @@ export default function CareersPage() {
                     {role.location.display} · Hybrid · {role.pay.display}
                   </span>
                 </span>
-                <span className="font-mono text-sm font-medium text-accent">View and apply →</span>
+                <span className="font-mono text-sm font-medium text-accent">
+                  {role.filled ? "Position filled · View role →" : "View and apply →"}
+                </span>
               </a>
             </li>
           ))}
