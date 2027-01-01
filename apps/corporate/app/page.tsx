@@ -6,6 +6,8 @@ export const metadata: Metadata = {
   title: { absolute: `${SITE.name}: AI-native software for operations-heavy industries` },
   description:
     "Siddh Tech Solutions builds AI-native software for operations-heavy industries in India. Neev CMS gets real estate developers paid sooner; SwasthyaConnect runs a clinic's bookings and reminders.",
+  // Proves to ChatGPT's business page setup that we own siddhtech.ai.
+  other: { "business-profile-verification": "a4C2kgVgrdaEHGDzgRugOF096nb-KAA9aXl6Fc2bq-U" },
 };
 
 const neev = getProduct("neev");
